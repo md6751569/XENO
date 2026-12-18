@@ -85,10 +85,10 @@ local function checkRemoteServer()
 
         gg.alert([[
 ╔════════════════════════════╗
-   ⚡ XENO-OFC-PS-PANEL-BYPASS ⚡
+   ⚡ SERVER UNDER MAINTENANCE ⚡
 ╚════════════════════════════╝
 
-       🔴 SERVER OFFLINE
+       🔴 SERVER MAINTENANCE
 
     ❌ SERVER IS CURRENTLY OFF
     
@@ -200,7 +200,7 @@ local function M()
         "🚀  ACTIVATE  |  👑 PS-PANEL-BYPASS START 👑   ",
         "👑  ABOUT    |  DEVELOPER INFO ☯️",
         "🚪  EXIT     |  CLOSE BYPASS",
-        "📡 SEVER COMMING SOON | 🔴 P20-BYPASS-COMMING SOON 🔴",
+        "📡 SEVER SOON | 🔴 P20-BYPASS-COMMING SOON 🔴",
         ""
     }, nil, [[
 ╔══════════════════════════════════╗
