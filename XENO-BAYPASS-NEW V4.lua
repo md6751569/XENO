@@ -204,7 +204,7 @@ local function M()
         ""
     }, nil, [[
 ╔══════════════════════════════════╗
-     	    👑  X E N O PS TEAM PLUS B Y P A S S 👑
+     	    👑  XENO-PS-FFH4X-ACE-ALL-BYPASS 👑
    	       ⚡ X E N O 〆 OFFICIAL B Y P A S S ⚡
 ╠══════════════════════════════════╣
   🛡️ STATUS :- SERVER VERIFIED ONLINE ✔️
@@ -3739,7 +3739,7 @@ I = function()
 gg.alert(" SCRIPT  64 BIT ( 👑 DEVELOPER @xenokamrul 🎭) FF NORMAL ONLY WORKING [ ⚠️BUT NOT WORKING FF MAX ⚠️ ]   \n⚡ ARMv8, /V2 VERSION\n🔥  Version V2 ")
 end
 E = function()
-gg.toast("👋 XENO-PS-PANEL-BYPASS OFF  THANK YOU!")
+gg.toast("👋 XENO-BYPASS OFF  THANK YOU!")
 os.exit()
 end
 while true do
