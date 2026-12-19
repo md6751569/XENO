@@ -3736,7 +3736,7 @@ gg.setVisible(false)
 gg.sleep(500)
 end
 I = function()
-gg.alert(" SCRIPT  64 BIT ( 👑 DEVELOPER @xenokamrul 🎭) FF NORMAL ONLY WORKING [ ⚠️BUT NOT WORKING FF MAX ⚠️ ]   \n⚡ ARMv8, /V2 VERSION\n🔥  Version V2 ")
+gg.alert(" SCRIPT  64 BIT ( 👑 DEVELOPER @xenokamrul 🎭) FF NORMAL ONLY WORKING [ ⚠️BUT NOT WORKING FF MAX ⚠️ ]   \n⚡ ARMv8, /V5 VERSION\n🔥  Version V5 ")
 end
 E = function()
 gg.toast("👋 XENO-BYPASS OFF  THANK YOU!")
