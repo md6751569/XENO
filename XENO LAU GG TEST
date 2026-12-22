@@ -281,7 +281,7 @@ local DEVICE = info.label or info.packageName or "UNKNOWN"
 local HEADER = os.date(
     "╔════════════════════════════════╗\n" ..
     "║        👑 XENO OFC TEAM 👑       \n" ..
-    "║       🔥 FREE FIRE PREMIUM 🔥    \n" ..
+    "║       🔥 FREE FIRE MAX 🔥    \n" ..
     "╠════════════════════════════════╣\n" ..
     "║           XENO LUA              \n" ..
     "╠════════════════════════════════╣\n" ..
