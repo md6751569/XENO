@@ -148,7 +148,7 @@ local X, I, E
 
 -- ===== KEY + EXPIRY SYSTEM =====
 local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-1-DAY"
-local EXPIRY_DATE = "2060-12-30" -- YYYY-MM-DD
+local EXPIRY_DATE = "2027-01-14" -- YYYY-MM-DD
 
 local function dateNumber()
     local y, m, d = os.date("*t").year, os.date("*t").month, os.date("*t").day
@@ -173,7 +173,7 @@ local function checkLicense()
         os.exit()
     end
 
-    local input = gg.prompt({"👑 OWNER :- @xenokamrul 👑 XENO 🎯 FAST SWITCH & 🔥 GLITCH FIRE "}, {""}, {"text"})
+    local input = gg.prompt({"👑 OWNER :- @xenokamrul 👑 🔑 KEY :-XENO-UNLIMITED-DEVICE-60-DAY "}, {""}, {"text"})
     if not input or not input[1] then
         os.exit()
     end
@@ -273,10 +273,15 @@ local ARCH = TARGETINFO.x64 and "📱 x64" or "📱 x32"
 -- ============================================================
 -- Título / Encabezado del menú
 -- ============================================================
+local ARCH = gg.getTargetInfo().x64 and "64-BIT" or "32-BIT"
+
+local info = gg.getTargetInfo()
+local DEVICE = info.label or info.packageName or "UNKNOWN"
+
 local HEADER = os.date(
     "╔════════════════════════════════╗\n" ..
     "║        👑 XENO OFC TEAM 👑       \n" ..
-    "║       🔥 FREE FIRE MAX 🔥    \n" ..
+    "║       🔥 FREE FIRE PREMIUM 🔥    \n" ..
     "╠════════════════════════════════╣\n" ..
     "║           XENO LUA              \n" ..
     "╠════════════════════════════════╣\n" ..
@@ -290,6 +295,7 @@ local HEADER = os.date(
     "║ 🛡 SECURITY: ENABLED            \n" ..
     "╚════════════════════════════════╝"
 )
+
 -- ============================================================
 -- Menú
 -- ============================================================
