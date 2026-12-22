@@ -147,8 +147,8 @@ end
 local X, I, E
 
 -- ===== KEY + EXPIRY SYSTEM =====
-local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-60-DAY"
-local EXPIRY_DATE = "2027-01-14" -- YYYY-MM-DD
+local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-1-DAY"
+local EXPIRY_DATE = "2060-12-30" -- YYYY-MM-DD
 
 local function dateNumber()
     local y, m, d = os.date("*t").year, os.date("*t").month, os.date("*t").day
