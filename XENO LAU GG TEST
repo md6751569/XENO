@@ -173,7 +173,7 @@ local function checkLicense()
         os.exit()
     end
 
-    local input = gg.prompt({"👑 OWNER :- @xenokamrul 👑 🔑 KEY :-XENO-UNLIMITED-DEVICE-60-DAY "}, {""}, {"text"})
+    local input = gg.prompt({"👑 OWNER :- @xenokamrul 👑 XENO 🎯 FAST SWITCH & 🔥 GLITCH FIRE "}, {""}, {"text"})
     if not input or not input[1] then
         os.exit()
     end
