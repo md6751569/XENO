@@ -275,14 +275,6 @@ local functions = {
         gg.toast('lready Activated')
     end,
 
-	['INVISIBAL GOLOAL'] = function()
-        gg.setRanges(gg.REGION_ANONYMOUS)
-        gg.searchNumber("7209065;6357095;6619245;6357039;7536755;7536745;6357108;7602286;7602281;7143525;6881327;6619235;6357111;7077996;6422623;7209077;6619243;114:69", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
-        gg.getResults(99999)
-        gg.editAll(";effects/vfx_pet/vfx_petskill_robot", gg.TYPE_DWORD)
-        gg.clearResults()
-        gg.toast('INVISIBAL GOLOAL')
-    end,
 
     ['GLITCH FIRE'] = function()
         gg.setRanges(gg.REGION_ANONYMOUS | gg.REGION_CODE_APP)
@@ -340,7 +332,6 @@ local labels = {
     ' 🎯 FAST SWITCH ',
     ' 💀 DARG HEAD ',
     ' 🛰️ANTENNA NECK',
-    ' 🛡️INVISIBAL GOLOAL',
     ' 🔥 GLITCH FIRE ',
     ' ❌ EXIT ',
 }
@@ -349,7 +340,6 @@ local keys = {
     'FAST SWITCH',
     'DARG HEAD',
     'ANTENNA NECK ACTIVATE',
-    'INVISIBAL GOLOAL',
     'GLITCH FIRE',
 }
 
