@@ -329,11 +329,11 @@ local HEADER = os.date(
 -- Menú
 -- ============================================================
 local labels = {
-    ' 🎯 FAST SWITCH ID LOGIN PAGE ',
-    ' 💀 DARG HEAD LOBBY ON ',
-    ' 🛰️ANTENNA NECK LOBBY ON ',
-    ' 🔥 GLITCH FIRE LOBBY ON ',
-    ' ❌ LUA OFF EXIT ',
+    ' 🎯 FAST SWITCH - ID LOGIN PAGE ON 🟡 ',
+    ' 💀 DARG HEAD - LOBBY ON 🟡 ',
+    ' 🛰️ANTENNA NECK - LOBBY ON 🟡 ',
+    ' 🔥 GLITCH FIRE - LOBBY ON 🟡 ',
+    ' ❌ LUA OFF EXIT 🔴 ',
 }
 
 local keys = {
