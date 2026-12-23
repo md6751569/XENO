@@ -179,7 +179,7 @@ local function checkLicense()
     end
 
     if input[1] ~= LICENSE_KEY then
-        gg.alert("❌ Invalid Key!\nPlease enter a valid license key.")
+        gg.alert("⏳ Key Expired !\nPlease enter a valid license key.")
         os.exit()
     end
 
