@@ -312,15 +312,11 @@ local HEADER = os.date(
     "║        👑 XENO OFC TEAM 👑       \n" ..
     "║       🔥 FREE FIRE MAX 🔥    \n" ..
     "╠════════════════════════════════╣\n" ..
-    "║           XENO LUA              \n" ..
-    "╠════════════════════════════════╣\n" ..
     "║ 🕐 TIME    : %I:%M:%S %p        \n" ..
     "║ 📅 DATE    : %d-%m-%Y           \n" ..
     "║ ⚙ ARCH     : " .. ARCH .. "\n" ..
     "║ ⚙️ APPS NAME  : " .. DEVICE .. "\n" ..
     "║ 💎 VERSION : V1       \n" ..
-    "║ 🔑 LICENSE : ACTIVE             \n" ..
-    "║ 🌐 STATUS  : ONLINE             \n" ..
     "║ 🛡 SECURITY: ENABLED            \n" ..
     "╚════════════════════════════════╝"
 )
