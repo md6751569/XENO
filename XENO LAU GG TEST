@@ -147,7 +147,7 @@ end
 local X, I, E
 
 -- ===== KEY + EXPIRY SYSTEM =====
-local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-1-DAY"
+local LICENSE_KEY = "XENO-UNLIMITED-HD8KFEH9-DEVICE-1-DAY"
 local EXPIRY_DATE = "2027-01-14" -- YYYY-MM-DD
 
 local function dateNumber()
