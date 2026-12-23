@@ -148,7 +148,7 @@ local X, I, E
 
 -- ===== KEY + EXPIRY SYSTEM =====
 local LICENSE_KEY = "XENO-UNLIMITED-HD8KFEH9-DEVICE-1-DAY"
-local EXPIRY_DATE = "2027-01-14" -- YYYY-MM-DD
+local EXPIRY_DATE = "2030-01-14" -- YYYY-MM-DD
 
 local function dateNumber()
     local y, m, d = os.date("*t").year, os.date("*t").month, os.date("*t").day
@@ -179,7 +179,7 @@ local function checkLicense()
     end
 
     if input[1] ~= LICENSE_KEY then
-        gg.alert("⏳ Key Expired !\nPlease enter a valid license key.")
+        gg.alert("❌ Invalid Key!\nPlease enter a valid license key.")
         os.exit()
     end
 
@@ -242,10 +242,47 @@ local functions = {
         gg.clearResults()
         gg.toast('•FAST SWITCH Activated•')
     end,
+    
+    ['DARG HEAD'] = function()
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.searchNumber('h 62 00 6F 00 6E 00 65 00 5F 00 4C 00 65 00 66 00 74 00 5F 00 57 00 65 00 61 00 70 00 6F 00 6E 00', gg.TYPE_BYTE)
+        gg.getResults(gg.getResultsCount())
+        gg.editAll('h 62 00 6F 00 6E 00 65 00 5F 00 4E 00 65 00 63 00 6B 00', gg.TYPE_BYTE)
+        gg.clearResults()
+        
+        gg.searchNumber('h 23 AA A6 B8 46 0A CD 70', gg.TYPE_BYTE)
+        gg.getResults(gg.getResultsCount())
+        gg.editAll('h 23 AA A6 B8 B2 F7 1F A4', gg.TYPE_BYTE)
+        gg.clearResults()
+        
+        gg.searchNumber('h 57 27 13 BE C5 26 27 BC 1F 02 81 B3 D6 2D 8B 29 73 4E D6 34 CB 5F 13 BE BA 55 7D 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F', gg.TYPE_BYTE)
+        gg.getResults(gg.getResultsCount())
+        gg.editAll('h EC 51 B8 BD 3B 64 29 BD 1F 02 81 B3 D6 2D 8B 29 73 4E D6 34 CB 5F 13 BE BA 55 7D 3F 72 1C C7 3F 72 1C C7 3F 72 1C C7 3F', gg.TYPE_BYTE)
+        gg.clearResults()
+        
+        gg.searchNumber('h 7B D5 FE BD 6B F1 AE BC DA 65 8F B3 38 C2 15 2A 1F CD 04 35 42 A6 36 BE 0D E5 7B 3F 01 00 80 3F 01 00 80 3F 00 00 80 3F', gg.TYPE_BYTE)
+        gg.getResults(gg.getResultsCount())
+        gg.editAll('h EC 51 B8 BD 3B 64 29 BD DA 65 8F B3 38 C2 15 2A 1F CD 04 35 42 A6 36 BE 0D E5 7B 3F 00 00 C0 3F 00 00 C0 3F 00 00 C0 3F', gg.TYPE_BYTE)
+        gg.clearResults()
+        gg.toast('lready Activated')
+    end,
+    
+    ['ANTENNA NECK ACTIVATE'] = function()
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.searchNumber("h73 6C 20 35 00 00 80 3F", gg.TYPE_BYTE)
+        gg.getResults(1500)
+        gg.editAll("h73 6C 20 35 9A 19 7A 43", gg.TYPE_BYTE)
+        gg.toast('lready Activated')
+    end,
 
-
-
-
+	['INVISIBAL GOLOAL'] = function()
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.searchNumber("7209065;6357095;6619245;6357039;7536755;7536745;6357108;7602286;7602281;7143525;6881327;6619235;6357111;7077996;6422623;7209077;6619243;114:69", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
+        gg.getResults(99999)
+        gg.editAll(";effects/vfx_pet/vfx_petskill_robot", gg.TYPE_DWORD)
+        gg.clearResults()
+        gg.toast('INVISIBAL GOLOAL')
+    end,
 
     ['GLITCH FIRE'] = function()
         gg.setRanges(gg.REGION_ANONYMOUS | gg.REGION_CODE_APP)
@@ -301,17 +338,22 @@ local HEADER = os.date(
 -- ============================================================
 local labels = {
     ' 🎯 FAST SWITCH ',
+    ' 💀 DARG HEAD ',
+    ' 🛰️ANTENNA NECK',
+    ' 🛡️INVISIBAL GOLOAL',
     ' 🔥 GLITCH FIRE ',
     ' ❌ EXIT ',
 }
 
 local keys = {
     'FAST SWITCH',
+    'DARG HEAD',
+    'ANTENNA NECK ACTIVATE',
+    'INVISIBAL GOLOAL',
     'GLITCH FIRE',
 }
 
 local EXIT_IDX = #labels
-
 -- ============================================================
 -- Loop principal
 -- ============================================================
