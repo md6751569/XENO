@@ -657,7 +657,7 @@ local labels = {
 	' 🎯 FAST SWITCH - ID LOGIN PAGE ON 🟡',
 	' 🛰️ ANTENNA NECK - LOBBY ON 🟡',
 	' 🛰️ HAND ANTENNA - LOBBY ON 🟢',
-	' 🏃 WUKONG SPEED - LOBBY ON 🟡',
+	' 🏃 WUKONG SPEED RISK - LOBBY ON 🔴',
     ' 🎯 M24 LOCATION - LOBBY ON 🟢',
     ' 🎯 M82B LOCATION - LOBBY ON 🟢',
     ' 🎯 AWM AMMO LOCATION - LOBBY ON 🟢',
