@@ -63,7 +63,7 @@ if not checkRemoteServer() then
     os.exit()
 end
 
-local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-HF4B-7-DAY"
+local LICENSE_KEY = "XENO-UNLIMITED-HD8KFEH9-DEVICE-1-DAY"
 local EXPIRY_DATE = "2030-01-14"
 
 local function dateNumber()
@@ -254,9 +254,11 @@ local activeState = {
     ['DARG HEAD'] = false,
     ['BODY HEADSHOT'] = false,
     ['ANTENNA NECK ACTIVATE'] = false,
+    ['WUKONG SPEED'] = false,
     ['GLITCH FIRE'] = false,
     ['CAMERA LEFT 50%'] = false,
     ['CAMERA LEFT 100%'] = false,
+    ['RGB ANTENNA'] = false,
     ['M24 LOCATION'] = false,
     ['M82B LOCATION'] = false,
     ['AWM ALL AMMO LOCATION'] = false,
@@ -372,8 +374,68 @@ local functions = {
         gg.alert('🛰️ANTENNA NECK Activated ✅')
     end,
     
+    
+['WUKONG SPEED'] = function()
+
+    if activeState['WUKONG SPEED'] then
+        gg.alert("⚠️ LUA ALREADY ACTIVE")
+        return
+    end
+
+    gg.setRanges(gg.REGION_ANONYMOUS)
+
+    gg.searchNumber(
+        "2.80259693e-44F;1.20000004768F;0.18000000715F;1.40129846e-45F",
+        gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1
+    )
+
+    gg.refineNumber("1.20000004768", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1)
+
+    gg.getResults(500)
+    gg.editAll("20.780", gg.TYPE_FLOAT)
+    gg.clearResults()
+
+    activeState['WUKONG SPEED'] = true
+
+    gg.alert('🏃 WUKONG SPEED Activated ✅')
+
+end,
+    
+        
+       
+    
+    ['RGB ANTENNA'] = function()
+        if activeState['RGB ANTENNA'] then
+            gg.alert("⚠️ RGB ANTENNA ALREADY ACTIVE")
+            return
+        end
+
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.searchNumber("h BB 72 22 BC 00 00 00 00", gg.TYPE_BYTE)
+        gg.refineNumber("h 00 00 00 00", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1)
+        gg.getResults(10)
+        gg.editAll("h 00 00 20 43", gg.TYPE_BYTE)
+        gg.clearResults()
+
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.searchNumber("h 8D 39 65 3E 00 00 00 00", gg.TYPE_BYTE)
+        gg.refineNumber("h 00 00 00 00", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1)
+        gg.getResults(10)
+        gg.editAll("h 00 00 20 43", gg.TYPE_BYTE)
+        gg.clearResults()
+
+        gg.setRanges(gg.REGION_VIDEO | gg.REGION_BAD)
+        gg.searchNumber("3.75000095367;3.75000166893;3.58931802e-29:13", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)
+        gg.getResults(9)
+        gg.editAll("99", gg.TYPE_FLOAT)
+        gg.clearResults()
+
+        activeState['RGB ANTENNA'] = true
+        gg.toast("RGB Antenna Activated!")
+    end,
+
     ['M24 LOCATION'] = function()
-        if activeState['ANTENNA NECK ACTIVATE'] then
+        if activeState['M24 LOCATION'] then
             gg.alert("⚠️ LUA ALREADY ACTIVE")
             return
         end
@@ -590,16 +652,18 @@ local labels = {
     ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
     ' 📷 CAMERA LEFT 100% ON / OFF 🟢',
     ' 👽 BODY HEADSHOT RISK - LOBBY ON 🔴',
-    ' 🛰️ANTENNA NECK - LOBBY ON 🟡',
+    ' 💀 DARG HEAD - LOBBY ON 🟡',
     ' 🔥 GLITCH FIRE - LOBBY ON 🟡',
 	' 🎯 FAST SWITCH - ID LOGIN PAGE ON 🟡',
-	' 💀 DARG HEAD - LOBBY ON 🟡',
+	' 🛰️ ANTENNA NECK - LOBBY ON 🟡',
+	' 🛰️ HAND ANTENNA - LOBBY ON 🟢',
+	' 🏃 WUKONG SPEED - LOBBY ON 🟡',
     ' 🎯 M24 LOCATION - LOBBY ON 🟢',
     ' 🎯 M82B LOCATION - LOBBY ON 🟢',
     ' 🎯 AWM AMMO LOCATION - LOBBY ON 🟢',
     ' 🎯 AWM LOCATION - LOBBY ON 🟢',
     ' 🎯 2X SCOPE TRACKING - LOBBY ON 🟢',
-    ' 🎯 TRACKING V2 ON - LOBBY ON 🟢',
+    ' 🎯 TRACKING V2  - LOBBY ON 🟢',
     ' ❌ LUA OFF EXIT 🚪 ',
 }
 
@@ -607,10 +671,12 @@ local keys = {
 	'CAMERA LEFT 50%',
     'CAMERA LEFT 100%',
     'BODY HEADSHOT',
-    'ANTENNA NECK ACTIVATE',
+	'DARG HEAD',
     'GLITCH FIRE',
     'FAST SWITCH',
-    'DARG HEAD',
+    'ANTENNA NECK ACTIVATE',
+	'RGB ANTENNA',
+	'WUKONG SPEED',
     'M24 LOCATION',
     'M82B LOCATION',
     'AWM ALL AMMO LOCATION',
