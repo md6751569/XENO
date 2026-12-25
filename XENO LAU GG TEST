@@ -248,12 +248,87 @@ local function SET_TEST2_OFF()
     return true
 end
 
+
+local function apply_headshot()
+    gg.setRanges(32)
+    gg.searchNumber(";bone_Spine", 1, false, 536870912, 0, -1, 0)
+    local hits = gg.getResultsCount()
+    gg.getResults(16384)
+    gg.editAll(";bone_Head1", 2)
+    gg.clearResults()
+
+    gg.setRanges(32)
+    gg.searchNumber("-0.0446202829", 16, false, 536870912, 0, -1)
+    hits = hits + gg.getResultsCount()
+    gg.getResults(300)
+    gg.editAll("-0.0,4", 16)
+    gg.clearResults()
+
+    gg.setRanges(32)
+    gg.searchNumber("-0.0388151556", 16, false, 536870912, 0, -1)
+    hits = hits + gg.getResultsCount()
+    gg.getResults(300)
+    gg.editAll("0.0,5", 16)
+    gg.clearResults()
+
+    gg.searchNumber("0.07869631797;0.99689865112;1.0;1.0;1.0::17", 16)
+    gg.refineNumber("1", 16)
+    hits = hits + gg.getResultsCount()
+    gg.getResults(999)
+    gg.editAll("-1.5", 16)
+    gg.clearResults()
+
+    gg.searchNumber("0.98958933353;1.0;1.0;1.0::17", 16)
+    gg.refineNumber("1", 16)
+    hits = hits + gg.getResultsCount()
+    gg.getResults(99)
+    gg.editAll("-1.5", 16)
+    gg.clearResults()
+
+    if hits <= 0 then
+        gg.toast("❌ Headshot: NO RESULTS")
+        return false
+    end
+    gg.toast("✅ Headshot Applied")
+    return true
+end
+
+
+local function apply_antina()
+    gg.clearResults()
+    gg.setRanges(32)
+    gg.searchNumber('Q736C20"5"00803F', 1)
+    gg.refineNumber("Q0000803F", 1)
+    local hits = gg.getResultsCount()
+    gg.getResults(99999)
+    gg.editAll("Q00C07944", 1)
+    gg.clearResults()
+
+    gg.setRanges(32)
+    gg.searchNumber('QE9C54A"5"00803F', 1)
+    gg.refineNumber("Q0000803F", 1)
+    hits = hits + gg.getResultsCount()
+    gg.getResults(99999)
+    gg.editAll("Q00C07944", 1)
+    gg.clearResults()
+
+    if hits <= 0 then
+        gg.toast("❌ Antina: NO RESULTS")
+        return false
+    end
+    gg.toast("✅ Antina Applied")
+    return true
+end
+
+
 -- State tracking table
 local activeState = {
+    ['HEADSHOT'] = false,
     ['FAST SWITCH'] = false,
     ['DARG HEAD'] = false,
     ['BODY HEADSHOT'] = false,
     ['ANTENNA NECK ACTIVATE'] = false,
+    ['ANTINA'] = false,
     ['WUKONG SPEED'] = false,
     ['GLITCH FIRE'] = false,
     ['CAMERA LEFT 50%'] = false,
@@ -268,6 +343,16 @@ local activeState = {
 }
 
 local functions = {
+    ['HEADSHOT'] = function()
+        if activeState['HEADSHOT'] then
+            gg.alert("⚠️ HEADSHOT ALREADY ACTIVE")
+            return
+        end
+        if apply_headshot() then
+            activeState['HEADSHOT'] = true
+            gg.alert("🎯 HEADSHOT Activated ✅")
+        end
+    end,
     ['CAMERA LEFT 100%'] = function()
         if test2Enabled then
             SET_TEST2_OFF()
@@ -372,6 +457,17 @@ local functions = {
         gg.clearResults()
         activeState['ANTENNA NECK ACTIVATE'] = true
         gg.alert('🛰️ANTENNA NECK Activated ✅')
+    end,
+
+    ['ANTINA'] = function()
+        if activeState['ANTINA'] then
+            gg.alert("⚠️ ANTINA ALREADY ACTIVE")
+            return
+        end
+        if apply_antina() then
+            activeState['ANTINA'] = true
+            gg.alert("🛰️ ANTINA Activated ✅")
+        end
     end,
     
     
@@ -649,15 +745,17 @@ local HEADER = os.date(
 )
 
 local labels = {
-    ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
     ' 📷 CAMERA LEFT 100% ON / OFF 🟢',
+    ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
     ' 👽 BODY HEADSHOT RISK - LOBBY ON 🔴',
+    ' 💀 BODY HEADSHOT V2 - LOBBY ON 🔴',
     ' 💀 DARG HEAD - LOBBY ON 🟡',
     ' 🔥 GLITCH FIRE - LOBBY ON 🟡',
 	' 🎯 FAST SWITCH - ID LOGIN PAGE ON 🟡',
 	' 🛰️ ANTENNA NECK - LOBBY ON 🟡',
+    ' 🛰️ ANTINA NECK V2 - LOBBY ON 🟢',
 	' 🛰️ HAND ANTENNA - LOBBY ON 🟢',
-	' 🏃 WUKONG SPEED RISK - LOBBY ON 🔴',
+	' 🏃 WUKONG SPEED - LOBBY ON 🟡',
     ' 🎯 M24 LOCATION - LOBBY ON 🟢',
     ' 🎯 M82B LOCATION - LOBBY ON 🟢',
     ' 🎯 AWM AMMO LOCATION - LOBBY ON 🟢',
@@ -668,13 +766,15 @@ local labels = {
 }
 
 local keys = {
-	'CAMERA LEFT 50%',
     'CAMERA LEFT 100%',
+	'CAMERA LEFT 50%',
     'BODY HEADSHOT',
+    'HEADSHOT',
 	'DARG HEAD',
     'GLITCH FIRE',
     'FAST SWITCH',
     'ANTENNA NECK ACTIVATE',
+    'ANTINA',
 	'RGB ANTENNA',
 	'WUKONG SPEED',
     'M24 LOCATION',
