@@ -65,7 +65,7 @@ if not checkRemoteServer() then
     os.exit()
 end
 
-local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-∞DAY"
+local LICENSE_KEY = "XENO"
 local EXPIRY_DATE = "2090-01-14"
 
 local function dateNumber()
