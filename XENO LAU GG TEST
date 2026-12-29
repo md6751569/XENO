@@ -735,6 +735,26 @@ end,
         gg.alert("🎯 SNIPER SCOPE LOCK Activated ✅\\nApplied: " .. applied .. "/2")
     end,
 
+    ['XENO GOLOOo'] = function()
+        gg.setRanges(gg.REGION_ANONYMOUS)
+        gg.clearResults()
+        gg.searchNumber(
+            "7209065;6357095;6619245;6357039;7536755;7536745;6357108;7602286;7602281;7143525;6881327;6619235;6357111;7077996;6422623;7209077;6619243;114:69",
+            gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0
+        )
+        local count = gg.getResultsCount()
+        if count == 0 then
+            gg.clearResults()
+            gg.toast("❌ XENO GOLOOo: Pattern Not Found")
+            return
+        end
+        gg.getResults(99999)
+        gg.editAll(";effects/vfx_pet/vfx_petskill_robot", gg.TYPE_DWORD)
+        gg.clearResults()
+        gg.toast("XENO GOLOOo ✅")
+        gg.setVisible(false)
+    end,
+
     ['GLITCH FIRE'] = function()
         if activeState['GLITCH FIRE'] then
             gg.alert("⚠️ LUA ALREADY ACTIVE")
@@ -828,6 +848,7 @@ local menuGroups = {
     {
         title = '⚙️ OTHER FEATURES',
         items = {
+            {'🫧 INVISIBAL GLOAL - LOBBY ON 🟣', 'XENO GOLOOo'},
             {'🔥 GLITCH FIRE - LOBBY ON 🟡', 'GLITCH FIRE'},
             {'🏃 SPRINT / WUKONG SPEED - LOBBY ON 🟡', 'WUKONG SPEED'},
         }
