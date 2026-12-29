@@ -788,7 +788,7 @@ local HEADER = os.date(
 local labels = {
     ' 📷 CAMERA LEFT 100% ON / OFF 🟢',
     ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
-    ' 🎯 SNIPER SCOPE LOCK - ON LOBBY 🟢',
+    ' 🎯 SNIPER AOTU AIM - ON LOBBY 🟢',
     ' 👽 BODY HEADSHOT RISK - LOBBY ON 🔴',
     ' 💀 BODY HEADSHOT V2 - LOBBY ON 🔴',
     ' 💀 DARG HEAD - LOBBY ON 🟡',
