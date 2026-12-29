@@ -777,11 +777,8 @@ local HEADER = os.date(
     "║  ADMIN TELEGRAM :- @riyazmods 👑      \n" ..
     "║  OWERS TELEGRAM :- @fmkamrul1 👑      \n" ..
     "╠════════════════════════════════╣\n" ..
-    "║ 🕐 TIME    : %I:%M:%S %p        \n" ..
-    "║ 📅 DATE    : %d-%m-%Y           \n" ..
     "║ ⚙ ARCH     : " .. ARCH_STR .. "\n" ..
     "║ ⚙️ APPS NAME  : " .. DEVICE_NAME .. "\n" ..
-    "║ 💎 VERSION : V3       \n" ..
     "╚════════════════════════════════╝"
 )
 
