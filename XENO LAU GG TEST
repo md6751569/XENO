@@ -788,6 +788,7 @@ local HEADER = os.date(
 local labels = {
     ' 📷 CAMERA LEFT 100% ON / OFF 🟢',
     ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
+    ' 🎯 SNIPER SCOPE LOCK - ON LOBBY 🟢',
     ' 👽 BODY HEADSHOT RISK - LOBBY ON 🔴',
     ' 💀 BODY HEADSHOT V2 - LOBBY ON 🔴',
     ' 💀 DARG HEAD - LOBBY ON 🟡',
@@ -803,13 +804,13 @@ local labels = {
     ' 🎯 AWM LOCATION - LOBBY ON 🟢',
     ' 🎯 2X SCOPE TRACKING - LOBBY ON 🟢',
     ' 🎯 TRACKING V2  - LOBBY ON 🟢',
-    ' 🎯 SNIPER SCOPE LOCK - AIM ON SCOPE 🟢',
     ' ❌ LUA OFF EXIT 🚪 ',
 }
 
 local keys = {
     'CAMERA LEFT 100%',
 	'CAMERA LEFT 50%',
+	'SNIPER SCOPE LOCK',
     'BODY HEADSHOT',
     'HEADSHOT',
 	'DARG HEAD',
@@ -825,7 +826,6 @@ local keys = {
     'AWM NORMAL LOCATION',
     '2X SCOPE TRACKING',
     'TRACKING ON',
-    'SNIPER SCOPE LOCK',
 }
 
 local EXIT_IDX = #labels
