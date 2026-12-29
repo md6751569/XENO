@@ -782,92 +782,146 @@ local HEADER = os.date(
     "╚════════════════════════════════╝"
 )
 
-local labels = {
-    ' 📷 CAMERA LEFT 100% ON / OFF 🟢',
-    ' 📷 CAMERA LEFT 50% ON / OFF 🟢',
-    ' 🎯 SNIPER AOTU AIM - ON LOBBY 🟢',
-    ' 👽 BODY HEADSHOT RISK - LOBBY ON 🔴',
-    ' 💀 BODY HEADSHOT V2 - LOBBY ON 🔴',
-    ' 💀 DARG HEAD - LOBBY ON 🟡',
-    ' 🔥 GLITCH FIRE - LOBBY ON 🟡',
-	' 🎯 FAST SWITCH - ID LOGIN PAGE ON 🟡',
-	' 🛰️ ANTENNA NECK - LOBBY ON 🟡',
-    ' 🛰️ ANTINA NECK V2 - LOBBY ON 🟢',
-	' 🛰️ HAND ANTENNA - LOBBY ON 🟢',
-	' 🏃 WUKONG SPEED - LOBBY ON 🟡',
-    ' 🎯 M24 LOCATION - LOBBY ON 🟢',
-    ' 🎯 M82B LOCATION - LOBBY ON 🟢',
-    ' 🎯 AWM AMMO LOCATION - LOBBY ON 🟢',
-    ' 🎯 AWM LOCATION - LOBBY ON 🟢',
-    ' 🎯 2X SCOPE TRACKING - LOBBY ON 🟢',
-    ' 🎯 TRACKING V2  - LOBBY ON 🟢',
-    ' ❌ LUA OFF EXIT 🚪 ',
+-- Feature groups: each category opens its own separate feature list.
+local menuGroups = {
+    {
+        title = '🎯 SNIPER ALL MENU',
+        items = {
+            {'🎯 SNIPER AOTU AIM - ON LOBBY 🟢', 'SNIPER SCOPE LOCK'},
+            {'🎯 M24 LOCATION - LOBBY ON 🟢', 'M24 LOCATION'},
+            {'🎯 M82B LOCATION - LOBBY ON 🟢', 'M82B LOCATION'},
+            {'🎯 AWM AMMO LOCATION - LOBBY ON 🟢', 'AWM ALL AMMO LOCATION'},
+            {'🎯 AWM LOCATION - LOBBY ON 🟢', 'AWM NORMAL LOCATION'},
+            {'⚡ FAST SWITCH - ID LOGIN PAGE ON 🟡', 'FAST SWITCH'},
+        }
+    },
+    {
+        title = '💥 HEADSHOT ALL MENU',
+        items = {
+            {'👽 BODY HEADSHOT RISK - LOBBY ON 🔴', 'BODY HEADSHOT'},
+            {'💀 BODY HEADSHOT V2 - LOBBY ON 🔴', 'HEADSHOT'},
+            {'💀 DARG HEAD - LOBBY ON 🟡', 'DARG HEAD'},
+        }
+    },
+    {
+        title = '📍 LOCATION ALL MENU',
+        items = {
+            {'🛰️ ANTENNA NECK - LOBBY ON 🟡', 'ANTENNA NECK ACTIVATE'},
+            {'🛰️ ANTINA NECK V2 - LOBBY ON 🟢', 'ANTINA'},
+            {'🛰️ HAND ANTENNA - LOBBY ON 🟢', 'RGB ANTENNA'},
+        }
+    },
+    {
+        title = '📷 CAMERA ALL MENU',
+        items = {
+            {'📷 CAMERA LEFT 100% ON / OFF 🟢', 'CAMERA LEFT 100%'},
+            {'📷 CAMERA LEFT 50% ON / OFF 🟢', 'CAMERA LEFT 50%'},
+        }
+    },
+    {
+        title = '🛰️ TRACKING MENU',
+        items = {
+            {'🎯 2X SCOPE TRACKING - LOBBY ON 🟢', '2X SCOPE TRACKING'},
+            {'🎯 TRACKING V2 - LOBBY ON 🟢', 'TRACKING ON'},
+        }
+    },
+    {
+        title = '⚙️ OTHER FEATURES',
+        items = {
+            {'🔥 GLITCH FIRE - LOBBY ON 🟡', 'GLITCH FIRE'},
+            {'🏃 SPRINT / WUKONG SPEED - LOBBY ON 🟡', 'WUKONG SPEED'},
+        }
+    },
 }
 
-local keys = {
-    'CAMERA LEFT 100%',
-	'CAMERA LEFT 50%',
-	'SNIPER SCOPE LOCK',
-    'BODY HEADSHOT',
-    'HEADSHOT',
-	'DARG HEAD',
-    'GLITCH FIRE',
-    'FAST SWITCH',
-    'ANTENNA NECK ACTIVATE',
-    'ANTINA',
-	'RGB ANTENNA',
-	'WUKONG SPEED',
-    'M24 LOCATION',
-    'M82B LOCATION',
-    'AWM ALL AMMO LOCATION',
-    'AWM NORMAL LOCATION',
-    '2X SCOPE TRACKING',
-    'TRACKING ON',
-}
+local function runCategory(group)
+    -- Use single-choice here so BACK MENU responds immediately on tap.
+    -- Each feature is still executed through its existing function.
+    local labels, keys = {}, {}
+    for i, item in ipairs(group.items) do
+        labels[i] = item[1]
+        keys[i] = item[2]
+    end
 
-local EXIT_IDX = #labels
+    local BACK_MENU_INDEX = #labels + 1
+    labels[BACK_MENU_INDEX] = '⬅ BACK MENU'
 
-local function main()
-    local lua = -1
-    while true do
-        if gg.isVisible(true) then
-            lua = 1
-            gg.setVisible(false)
-            gg.toast(" 🧸 XENO ")
-        end
-        gg.clearResults()
-        if lua == 1 then
-            local sel = gg.multiChoice(labels, nil, HEADER)
-            if sel == nil then
-                gg.toast(" 🧸 XENO ")
-            else
-                local count = 0
-                for _, v in pairs(sel) do
-                    if v then count = count + 1 end
-                end
-                if sel[EXIT_IDX] then
-                    gg.toast(" 🧸 XENO- ... ")
-                    gg.clearResults()
-                    gg.sleep(600)
-                    break
-                elseif count == 0 then
-                    gg.toast(" ⚠️ Nᴀᴅᴀ  ")
-                else
-                    for i, key in ipairs(keys) do
-                        if sel[i] then
-                            gg.toast(' ⏳ ' .. key)
-                            local ok, err = pcall(functions[key])
-                            if not ok then
-                                gg.alert(' ⚠️ Eʀʀᴏʀ ᴇɴ ' .. key .. ':\n' .. tostring(err))
-                            end
-                        end
-                    end
-                    gg.toast(' ✅ Eᴊᴇᴄᴜᴛᴀᴅᴏꜱ: ' .. count .. ' Fᴜɴᴄɪᴏɴᴇꜱ ')
-                end
-            end
-            lua = -1
+    local selected = gg.choice(labels, nil, group.title .. '\nSelect a feature')
+    if selected == nil then
+        -- Android/GameGuardian Cancel button: hide the complete menu.
+        gg.setVisible(false)
+        return 'hide'
+    end
+
+    -- The explicit BACK MENU item returns to the category list.
+    if selected == BACK_MENU_INDEX then
+        return 'back'
+    end
+
+    local key = keys[selected]
+    if key then
+        gg.toast('⏳ ' .. key)
+        local ok, err = pcall(functions[key])
+        if not ok then
+            gg.alert('⚠️ ERROR IN ' .. key .. ':\n' .. tostring(err))
         end
     end
 end
 
+local function main()
+    local showMenu = false
+    local categoryLabels = {}
+    for i, group in ipairs(menuGroups) do
+        categoryLabels[i] = group.title
+    end
+    local HIDE_MENU_INDEX = #categoryLabels + 1
+    categoryLabels[HIDE_MENU_INDEX] = '👁️ MENU HIDE'
+    local MENU_EXIT_INDEX = #categoryLabels + 1
+    categoryLabels[MENU_EXIT_INDEX] = '🚪 MENU EXIT'
+
+    while true do
+        -- Wait for the user to open GameGuardian; do not continuously redraw
+        -- or clear search results while the menu is idle.
+        if gg.isVisible() then
+            gg.setVisible(false)
+            showMenu = true
+        end
+
+        if showMenu then
+            showMenu = false
+            gg.clearResults()
+
+            -- Keep the original XENO / RIYAZ / Telegram / architecture / app-name header.
+            local category = gg.choice(categoryLabels, nil, HEADER)
+
+            if category == HIDE_MENU_INDEX then
+                gg.toast('👁️ MENU HIDE')
+                gg.setVisible(false)
+                showMenu = false
+            elseif category == MENU_EXIT_INDEX then
+                -- Fully terminate this Lua script; this is intentionally different from MENU HIDE.
+                gg.toast('🚪 LUA SCRIPT EXITED')
+                gg.setVisible(false)
+                return
+            elseif category and menuGroups[category] then
+                local result = runCategory(menuGroups[category])
+                if result == 'hide' then
+                    -- Cancel inside a category hides the whole menu.
+                    gg.setVisible(false)
+                    showMenu = false
+                else
+                    -- Explicit BACK MENU or returning from a feature shows categories.
+                    showMenu = true
+                end
+            elseif category == nil then
+                -- Cancel on the main menu hides it instead of reopening it.
+                gg.setVisible(false)
+                showMenu = false
+            end
+        end
+
+        -- Small pause prevents a tight loop that can cause UI flicker/glitches.
+        gg.sleep(100)
+    end
+end
 main()
