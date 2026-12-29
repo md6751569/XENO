@@ -63,7 +63,7 @@ if not checkRemoteServer() then
     os.exit()
 end
 
-local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-HF4B-7-DAY"
+local LICENSE_KEY = "XENO-UNLIMITED-DEVICE-HF4B-15D"
 local EXPIRY_DATE = "2030-01-14"
 
 local function dateNumber()
@@ -340,6 +340,7 @@ local activeState = {
     ['AWM NORMAL LOCATION'] = false,
     ['2X SCOPE TRACKING'] = false,
     ['TRACKING ON'] = false,
+    ['SNIPER SCOPE LOCK'] = false,
 }
 
 local functions = {
@@ -694,6 +695,46 @@ end,
         gg.alert("🎯 2X SCOPE TRACKING Activated ✅")
     end,
 
+    ['SNIPER SCOPE LOCK'] = function()
+        if activeState['SNIPER SCOPE LOCK'] then
+            gg.alert("⚠️ SNIPER SCOPE LOCK ALREADY ACTIVE")
+            return
+        end
+
+        local patches = {
+            {
+                search = "h E1 03 1F AA 93 85 E1 97 80 1F 00 B4 08 70 40 F9 F6 03 00 AA 88 1C 00 B4 0B 51 40 BD 68 21 20 1E C0 1E 00 54",
+                replace = "h E1 03 1F AA 93 85 E1 97 0B 10 2E 1E 0C 10 2C 1E 0D 10 2C 1E 04 00 00 14 0B 51 40 BD 68 21 20 1E C0 1E 00 54"
+            },
+            {
+                search = "h A0 1B 00 36 C8 72 40 F9 E8 4F 00 B4 60 02 40 F9 0C 55 40 BD 0D 65 40 BD 84 79 86 94 68 02 40 F9",
+                replace = "h A0 1B 00 36 1F 20 03 D5 1F 20 03 D5 60 02 40 F9 1F 20 03 D5 1F 20 03 D5 84 79 86 94 68 02 40 F9"
+            }
+        }
+
+        gg.setRanges(gg.REGION_ANONYMOUS | gg.REGION_CODE_APP)
+        local applied = 0
+        for _, patch in ipairs(patches) do
+            gg.clearResults()
+            gg.searchNumber(patch.search, gg.TYPE_BYTE)
+            local count = gg.getResultsCount()
+            if count > 0 then
+                gg.getResults(count)
+                gg.editAll(patch.replace, gg.TYPE_BYTE)
+                applied = applied + 1
+            end
+        end
+        gg.clearResults()
+
+        if applied == 0 then
+            gg.toast("❌ SNIPER SCOPE LOCK: Patterns not found")
+            return
+        end
+
+        activeState['SNIPER SCOPE LOCK'] = true
+        gg.alert("🎯 SNIPER SCOPE LOCK Activated ✅\\nApplied: " .. applied .. "/2")
+    end,
+
     ['GLITCH FIRE'] = function()
         if activeState['GLITCH FIRE'] then
             gg.alert("⚠️ LUA ALREADY ACTIVE")
@@ -762,6 +803,7 @@ local labels = {
     ' 🎯 AWM LOCATION - LOBBY ON 🟢',
     ' 🎯 2X SCOPE TRACKING - LOBBY ON 🟢',
     ' 🎯 TRACKING V2  - LOBBY ON 🟢',
+    ' 🎯 SNIPER SCOPE LOCK - AIM ON SCOPE 🟢',
     ' ❌ LUA OFF EXIT 🚪 ',
 }
 
@@ -783,6 +825,7 @@ local keys = {
     'AWM NORMAL LOCATION',
     '2X SCOPE TRACKING',
     'TRACKING ON',
+    'SNIPER SCOPE LOCK',
 }
 
 local EXIT_IDX = #labels
