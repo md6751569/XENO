@@ -341,6 +341,7 @@ local activeState = {
     ['2X SCOPE TRACKING'] = false,
     ['TRACKING ON'] = false,
     ['SNIPER SCOPE LOCK'] = false,
+    ['FAST RELOAD'] = false,
 }
 
 local functions = {
@@ -774,6 +775,47 @@ end,
         gg.alert('🔥 GLITCH FIRE Activated ✅')
     end,
 
+
+    ['FAST RELOAD'] = function()
+        if activeState['FAST RELOAD'] then
+            gg.toast("⚠️ FAST RELOAD ALREADY ACTIVE")
+            return
+        end
+
+        local patches = {
+            {
+                search = "h E8 0F 1E FC FE 07 00 F9 F4 4F 01 A9 F3 03 00 AA E0 94 8A 52 40 00 A0 72 E1 03 1F AA 25 20 58 94 80 01 00 36 E0 94 8A 52",
+                replace = "h 08 59 A8 52 00 01 27 1E C0 03 5F D6 F3 03 00 AA E0 94 8A 52 40 00 A0 72 E1 03 1F AA 25 20 58 94 80 01 00 36 E0 94 8A 52",
+            },
+            {
+                search = "h E8 0F 1E FC FE 4F 01 A9 F3 03 00 AA 60 10 85 52 E1 03 1F AA A2 F6 55 94 40 01 00 36 60 10 85 52 E1 03 1F AA CB F6 55 94",
+                replace = "h 08 59 A8 52 00 01 27 1E C0 03 5F D6 60 10 85 52 E1 03 1F AA A2 F6 55 94 40 01 00 36 60 10 85 52 E1 03 1F AA CB F6 55 94",
+            },
+        }
+
+        gg.setRanges(gg.REGION_ANONYMOUS | gg.REGION_CODE_APP)
+        local applied = 0
+        for _, patch in ipairs(patches) do
+            gg.clearResults()
+            gg.searchNumber(patch.search, gg.TYPE_BYTE)
+            local count = gg.getResultsCount()
+            if count > 0 then
+                gg.getResults(count)
+                gg.editAll(patch.replace, gg.TYPE_BYTE)
+                applied = applied + 1
+            end
+        end
+        gg.clearResults()
+
+        if applied == 0 then
+            gg.toast("❌ FAST RELOAD: Patterns not found")
+            return
+        end
+
+        activeState['FAST RELOAD'] = true
+        gg.alert("⚡ FAST RELOAD ACTIVATED ✅\\nApplied: " .. applied .. "/2")
+    end,
+
     ['CAMERA LEFT 50%'] = function()
         if camera50Enabled then
             if SET_CAMERA_50_OFF() then
@@ -813,6 +855,7 @@ local menuGroups = {
             {'🎯 AWM AMMO LOCATION - LOBBY ON 🟢', 'AWM ALL AMMO LOCATION'},
             {'🎯 AWM LOCATION - LOBBY ON 🟢', 'AWM NORMAL LOCATION'},
             {'⚡ FAST SWITCH - ID LOGIN PAGE ON 🟡', 'FAST SWITCH'},
+            {'⚡ FAST RELOAD - LOBBY ON 🟢', 'FAST RELOAD'},
         }
     },
     {
