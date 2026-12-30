@@ -564,7 +564,7 @@ end,
         end
         gg.getResults(count)
         gg.editAll(
-            "h 19 00 00 00 65 00 66 00 66 00 65 00 63 00 74 00 73 00 2F 00 76 00 66 00 78 00 5F 00 69 00 6E 00 67 00 61 00 6D 00 65 00 5F 00 6C 00 61 00 73 00 65 00 72	 00 00 00 00 00",
+            "h 19 00 00 00 65 00 66 00 66 00 65 00 63 00 74 00 73 00 2F 00 76 00 66 00 78 00 5F 00 69 00 6E 00 67 00 61 00 6D 00 65 00 5F 00 6C 00 61 00 73 00 65 00 72 00 00 00 00 00",
             gg.TYPE_BYTE
         )
         gg.clearResults()
@@ -835,7 +835,8 @@ local DEVICE_NAME = info.label or info.packageName or "UNKNOWN"
 
 local HEADER = os.date(
     "╔════════════════════════════════╗\n" ..
-    "║     	    👑  XENO-OFC-TE AM  👑      \n" ..
+    "║      	👑	XENO X RIYAZ 👑      \n" ..
+    "║  ADMIN TELEGRAM :- @riyazmods 👑      \n" ..
     "║  OWERS TELEGRAM :- @fmkamrul1 👑      \n" ..
     "╠════════════════════════════════╣\n" ..
     "║ ⚙ ARCH     : " .. ARCH_STR .. "\n" ..
@@ -876,7 +877,8 @@ local menuGroups = {
     {
         title = '📷 CAMERA ALL MENU',
         items = {
-            {'📷 CAMERA LEFT 100% ON / OFF 🟢', 'CAMERA LEFT 100%'},
+            {'🚀 LANDING RANGE BOOST ON / OFF 🟢', 'CAMERA LEFT 100%'},
+            {'📷 CAMERA 100% ON / OFF 🟢', 'CAMERA LEFT 100%'},
             {'📷 CAMERA LEFT 50% ON / OFF 🟢', 'CAMERA LEFT 50%'},
         }
     },
