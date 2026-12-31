@@ -835,7 +835,7 @@ local DEVICE_NAME = info.label or info.packageName or "UNKNOWN"
 
 local HEADER = os.date(
     "╔════════════════════════════════╗\n" ..
-    "║      	👑	XENO-OFC-TEAM    \n" ..
+    "║      	👑	XENO-OFC-TEAM  👑    \n" ..
     "║  OWERS TELEGRAM :- @fmkamrul1 👑      \n" ..
     "╠════════════════════════════════╣\n" ..
     "║ ⚙ ARCH     : " .. ARCH_STR .. "\n" ..
